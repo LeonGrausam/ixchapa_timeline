@@ -1711,24 +1711,40 @@ function zeichneStrahl(sprungJahrzehnt){
   const msBox = $('epMeilensteine');
   msBox.innerHTML = '';
   const epocheAlle = D.eintraege.filter(e => e.epoche === idx && istEigeneZeile(e));
-  const proJahrMs = new Map();
-  epocheAlle.filter(e => e.rang === 1 && e.strang !== 5).forEach(e => {
-    const alt = proJahrMs.get(e.von);
-    const besser = !alt ||
-      (e.kanon && !alt.kanon) ||
-      (!!e.kanon === !!alt.kanon && e.text.length < alt.text.length);
-    if(besser) proJahrMs.set(e.von, e);
-  });
-  let ms = [...proJahrMs.values()].sort((a, b) => (a.von || 0) - (b.von || 0));
-  // Auf sechs auffüllen, wenn eine Epoche zu wenige eigene Jahre hat
-  if(ms.length < 6){
-    const rest = epocheAlle.filter(e => e.rang === 1 && !ms.includes(e))
-      .sort((a, b) => (a.von || 0) - (b.von || 0));
-    for(const e of rest){
-      if(ms.length >= 6) break;
-      ms.push(e);
+  const msAus = new Set(D.milestoneAus || []);
+  const msWahl = (D.milestoneWahl || {})[idx];
+  let ms;
+
+  if(msWahl){
+    // Feste Auswahl: Textstellen, in dieser Reihenfolge
+    ms = msWahl.map(t => {
+      const k = epocheAlle.filter(e => e.text.includes(t));
+      if(!k.length) return null;
+      return k.slice().sort((a, b) =>
+        (b.kanon ? 1 : 0) - (a.kanon ? 1 : 0) ||
+        a.rang - b.rang ||
+        a.text.length - b.text.length)[0];
+    }).filter(Boolean);
+  }else{
+    const proJahrMs = new Map();
+    epocheAlle.filter(e => e.rang === 1 && e.strang !== 5 && !msAus.has(e.jahr)).forEach(e => {
+      const alt = proJahrMs.get(e.von);
+      const besser = !alt ||
+        (e.kanon && !alt.kanon) ||
+        (!!e.kanon === !!alt.kanon && e.text.length < alt.text.length);
+      if(besser) proJahrMs.set(e.von, e);
+    });
+    ms = [...proJahrMs.values()].sort((a, b) => (a.von || 0) - (b.von || 0));
+    // Auf sechs auffüllen, wenn eine Epoche zu wenige eigene Jahre hat
+    if(ms.length < 6){
+      const rest = epocheAlle.filter(e => e.rang === 1 && !msAus.has(e.jahr) && !ms.includes(e))
+        .sort((a, b) => (a.von || 0) - (b.von || 0));
+      for(const e of rest){
+        if(ms.length >= 6) break;
+        ms.push(e);
+      }
+      ms.sort((a, b) => (a.von || 0) - (b.von || 0));
     }
-    ms.sort((a, b) => (a.von || 0) - (b.von || 0));
   }
   if(ms.length){
     const titel = document.createElement('div');

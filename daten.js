@@ -209,13 +209,15 @@ window.ZEITSTRAHL_DATA = {
     "1990": "bilder/meilensteine/ms_1990.jpg",
     "1994": "bilder/meilensteine/ms_1994.jpg",
     "1995": "bilder/meilensteine/ms_1995.jpg",
+    "2005": "bilder/meilensteine/ms_2005.jpg",
     "2011": "bilder/meilensteine/ms_2011.jpg",
+    "2017": "bilder/meilensteine/ms_2017.jpg",
     "2019": "bilder/meilensteine/ms_2019.jpg",
     "2023": "bilder/meilensteine/ms_2023.jpg",
     "2024": "bilder/meilensteine/ms_2024.jpg",
     "2026": "bilder/meilensteine/ms_2026.jpg",
-    "ca. 1490": "bilder/meilensteine/ms_1490.jpg",
-    "1521–1538": "bilder/meilensteine/ms_1521.jpg"
+    "1521–1538": "bilder/meilensteine/ms_1521.jpg",
+    "ca. 1490": "bilder/meilensteine/ms_1490.jpg"
   },
   /* Ein Satz zu jedem Meilenstein, Schlüssel = Jahr des Eintrags. */
   milestoneSaetze: {
@@ -248,13 +250,30 @@ window.ZEITSTRAHL_DATA = {
     "1990": "Die Macht wurde neu verteilt, und alle waren einverstanden, dass es so nicht weitergeht.",
     "1994": "In Washington unterschrieben, in Ixchapa bezahlt.",
     "1995": "Der letzte Versuch hieß so, weil alle wussten, dass es der letzte war.",
+    "2005": "Die Sprachen des Landes bekamen eine Behörde. Das änderte nichts, machte aber alles aktenkundig.",
     "2011": "Die Insel wurde entdeckt, was den Einheimischen erklärt werden musste.",
+    "2017": "Der Hurrikan kam, blieb drei Tage, und die Nordküste brauchte danach Jahre.",
     "2019": "Ein Urteil, das später kippte, aber erst einmal gefeiert wurde.",
     "2023": "Geld, das für Wenike gedacht war, fand den Weg in andere Taschen.",
     "2024": "Ein Kompromiss, den beide Seiten als Niederlage beschreiben.",
     "2026": "Eine Anhörung zur Sprachenfrage, bei der vor allem geschwiegen wurde.",
-    "ca. 1490": "Der König fragt, der Kondor antwortet nicht, und alle halten das für bedeutsam.",
-    "1521–1538": "Achtzehn Jahre Widerstand, danach hieß es in den Berichten „Befriedung\"."
+    "1521–1538": "Achtzehn Jahre Widerstand, danach hieß es in den Berichten „Befriedung\".",
+    "ca. 1490": "Der König fragt, der Kondor antwortet nicht, und alle halten das für bedeutsam."
+  },
+  milestoneAus: ["2019"],
+  /* Feste Meilenstein-Auswahl je Epoche (Index → Jahre). Hat Vorrang vor der
+     automatischen Auswahl. */
+  /* Feste Meilenstein-Auswahl je Epoche (Index → Textstellen). Hat Vorrang
+     vor der automatischen Auswahl. */
+  milestoneWahl: {
+    "6": [
+      "Comisión Nacional de Lenguas",
+      "Tourismusboom",
+      "Hurrikan 'Valentina'",
+      "Fondo-Wenike-Skandal",
+      "Kompromiss von San Ildefonso",
+      "Parlamentarische Anhörung"
+    ]
   },
   namen: {
     "dokument.decreto_118_2026": "Decreto Ejecutivo 118/2026",
