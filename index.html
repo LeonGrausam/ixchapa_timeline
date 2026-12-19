@@ -63,6 +63,15 @@
   .homeBtn{left:clamp(12px,2vw,22px)}
   .fsBtn{right:clamp(12px,2vw,22px)}
   .homeBtn:hover,.fsBtn:hover{background:var(--gold);border-color:var(--gold-dark)}
+  /* Nach-oben-Pfeil, erscheint beim Scrollen */
+  .topBtn{position:fixed;right:clamp(12px,2vw,22px);bottom:clamp(12px,2vw,22px);z-index:30;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:50%;cursor:pointer;
+    color:var(--fg);background:var(--panel-fest);
+    border:1px solid var(--line-soft);transition:.18s;
+    opacity:0;pointer-events:none;transform:translateY(10px)}
+  .topBtn.sichtbar{opacity:1;pointer-events:auto;transform:none}
+  .topBtn:hover{background:var(--gold);border-color:var(--gold-dark)}
 
   /* ---------- Kopf ---------- */
   .kopf{position:relative;text-align:center;margin-bottom:clamp(14px,2vw,24px)}
@@ -133,24 +142,36 @@
   /* ---------- Erweiterte Suche ---------- */
   .erweitert{margin:0 0 clamp(12px,1.8vw,20px);padding:clamp(10px,1.4vw,16px);
     border:1px solid var(--line-soft);border-radius:6px;background:var(--panel-tief);
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
-    gap:clamp(8px,1.2vw,14px) clamp(14px,2vw,28px)}
+    display:grid;grid-template-columns:1fr 3fr;gap:clamp(12px,2vw,26px)}
+  .erwLinks,.erwRechtsSpalte{display:flex;flex-direction:column;
+    gap:clamp(8px,1.2vw,14px);min-width:0}
   .erweitert.hidden{display:none}
   .erwZeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .erwZeile .filterLabel{min-width:76px}
-  .erwFeld,.erwZahl{font-family:inherit;font-size:var(--fs-text);padding:.35em .6em;
-    border:1px solid var(--line-soft);border-radius:5px;background:var(--panel-fest);
+  /* Beschriftungen und Felder einheitlich und dunkel */
+  .erwZeile .filterLabel{min-width:78px;color:var(--fg);font-weight:600}
+  .erwFeld,.erwZahl{font-family:inherit;font-size:var(--fs-text);padding:.4em .7em;
+    border:1px solid var(--line-soft);border-radius:5px;background-color:var(--panel-fest);
     color:var(--fg)}
-  .erwZahl{width:5.5em;font-variant-numeric:tabular-nums}
+  .erwZahl{width:6.5em;font-variant-numeric:tabular-nums}
   .erwFeld:focus,.erwZahl:focus{outline:2px solid var(--gold);outline-offset:1px}
   .erwKlein{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-klein);
-    color:var(--dim);cursor:pointer;letter-spacing:.04em}
-  .erwStrich{color:var(--dim)}
+    color:var(--fg);cursor:pointer;letter-spacing:.04em}
+  .erwStrich{color:var(--fg)}
+  .erwAbstand{margin-left:clamp(10px,1.4vw,20px)}
+  .erwRechts{justify-content:flex-end}
+  .erwWahl{font-family:inherit;font-size:var(--fs-text);padding:.4em 2.2em .4em .7em;
+    border:1px solid var(--line-soft);border-radius:5px;background:var(--panel-fest);
+    color:var(--fg);cursor:pointer;flex:1 1 auto;max-width:22em;
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a8a72' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>");
+    background-repeat:no-repeat;background-position:right .7em center}
+  .erwWahl:focus{outline:2px solid var(--gold);outline-offset:1px}
   .erwChips{display:flex;flex-wrap:wrap;gap:5px}
   .erwChip{font-family:inherit;font-size:var(--fs-klein);letter-spacing:.05em;
-    padding:.3em .7em;border-radius:999px;border:1px solid var(--line-soft);
-    background:var(--panel-fest);color:var(--fg);cursor:pointer;transition:.14s}
-  .erwChip.aus{opacity:.34;background:transparent}
+    padding:.3em .7em;border-radius:999px;border:1px solid var(--line-strong);
+    background:var(--panel-fest);color:var(--fg);font-weight:600;
+    cursor:pointer;transition:.14s}
+  .erwChip.aus{opacity:.6;background:transparent;font-weight:400}
   .erwChip:hover{background:var(--gold)}
   .erwTreffer{font-size:var(--fs-klein);letter-spacing:.1em;text-transform:uppercase;
     color:var(--gold-dark);font-weight:700;white-space:nowrap}
@@ -179,7 +200,7 @@
     color:var(--dim);cursor:pointer}
   .cbScope button.aktiv{background:var(--gold);color:#000;border-color:var(--gold-dark);font-weight:700}
   .cbGruppe{font-size:var(--fs-klein);letter-spacing:.18em;text-transform:uppercase;
-    color:var(--dim);padding:8px 10px 3px}
+    color:var(--fg);opacity:.75;padding:8px 10px 3px}
   .cbZeile{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;
     font-family:inherit;font-size:var(--fs-text);padding:.4em .8em;border:0;
     background:transparent;color:var(--fg);cursor:pointer}
@@ -187,7 +208,7 @@
   .cbZeile .cbZahl{margin-left:auto;font-size:var(--fs-klein);color:var(--dim);
     font-variant-numeric:tabular-nums}
   .cbZeile:hover .cbZahl,.cbZeile.aktiv .cbZahl{color:#000}
-  .cbLeer{padding:10px;font-size:var(--fs-klein);color:var(--dim)}
+  .cbLeer{padding:10px;font-size:var(--fs-klein);color:var(--fg)}
 
   /* ---------- Ansichten ---------- */
   .view.hidden{display:none}
@@ -266,6 +287,9 @@
     border-bottom:1px dotted var(--line-soft);cursor:pointer;padding:.2em 0;
     transition:.14s}
   .ohneJahrBtn:hover{color:var(--gold-dark);border-bottom-color:var(--gold)}
+  /* Trefferliste auf der Startseite */
+  .trefferTitel{font-size:var(--fs-h2);font-weight:600;text-align:center;
+    margin:clamp(22px,3vw,34px) 0 4px}
 
   /* ---------- Zeitstrahl einer Epoche ---------- */
   /* Unter dem Kopf: Meilensteine 2/5, Text 1/5, Bild 2/5 */
@@ -354,12 +378,12 @@
 
   .strahlKopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;
     margin-bottom:clamp(10px,1.6vw,18px)}
-  .zurueck{font-family:inherit;font-size:var(--fs-button);letter-spacing:.12em;
+  .zurueck{font-family:inherit;font-size:clamp(13px,1.25vw,17px);letter-spacing:.1em;
     text-transform:uppercase;color:var(--gold-dark);background:transparent;
-    border:1px solid var(--line-soft);border-radius:6px;padding:.55em 1.2em;
+    border:1px solid var(--line-soft);border-radius:6px;padding:.6em 1.4em;
     cursor:pointer;transition:.16s}
   .zurueck:hover{background:var(--gold);color:#000;border-color:var(--gold-dark)}
-  .strahlKopf h2{margin:0;font-size:var(--fs-h2);font-weight:600;letter-spacing:.02em}
+  .strahlKopf h2{margin:0;font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:.02em}
   .strahlKopf .meta{font-size:var(--fs-klein);letter-spacing:.14em;text-transform:uppercase;
     color:var(--dim);margin:0}
   .miniBtn{font-family:inherit;font-size:var(--fs-klein);letter-spacing:.1em;
@@ -532,6 +556,88 @@
        dort bleibt sie im Fluss, statt oben zu kleben. */
     .filterBar{position:static;padding:10px 0}
   }
+  /* ==========================================================================
+     HANDY & TABLET — je nach Breite anders
+     ========================================================================== */
+
+  /* Tablet: Panel und Reihe einspaltig */
+  @media (max-width:900px){
+    .erweitert{grid-template-columns:1fr}
+    .strahlReihe{grid-template-columns:1fr}
+    .strahlBild{position:static}
+  }
+
+  /* Handy */
+  @media (max-width:700px){
+    /* Kopf: kleinere Überschrift, Bögen entfallen */
+    .kopf h1{font-size:18px;line-height:1.3}
+    .kopf .sigla{font-size:11px;padding:.35em .9em}
+    .titleArcs{display:none}
+
+    /* Filterleiste bleibt im Fluss, die festen Knöpfe lägen sonst darüber */
+    .filterBar{position:static;padding:10px 0}
+
+    /* Umfang: Beschriftung über den drei Stufen, alles zentriert */
+    .filterBar{justify-content:center}
+    .filterGruppe{width:100%;flex-direction:column;align-items:center;gap:4px}
+    .seg{flex-direction:column;width:auto;align-self:center}
+    .seg button{width:auto;text-align:center}
+    .seg button+button{border-left:0;border-top:1px solid var(--line-soft)}
+
+    /* Suchfeld über die volle Breite, Text zentriert */
+    .sucheFeld{flex:1 1 100%;text-align:center}
+
+    /* Das Jahrzehnt-Diagramm entfällt — 54 Balken auf 7 px sind nicht lesbar */
+    .chartWrap{display:none}
+
+    /* Chips etwas kleiner als am Rechner */
+    .chip{min-height:36px;padding:.35em .7em;font-size:var(--fs-klein)}
+    .chip .pikto svg{width:14px;height:14px}
+    .erwChip{min-height:34px;padding:.35em .7em}
+    .miniBtn,.schalter{min-height:38px}
+
+    /* Jahrzehnt-Chips entfallen auf dem Handy */
+    .jahrzehntLeiste{display:none}
+
+    /* Navigation: nur Pfeile */
+    .epNavName{display:none}
+    .epNav{padding:.6em 1em;font-size:16px}
+
+    /* Epochenkarten: Bild links, Text rechts */
+    .epochenGrid{grid-template-columns:1fr}
+    .epocheKarte{display:grid;grid-template-columns:104px 1fr;
+      grid-template-rows:auto auto auto auto;gap:3px 12px;align-items:start}
+    .epocheKarte .ekBild{grid-column:1;grid-row:1 / span 4;width:104px;
+      height:auto;align-self:start}
+    .epocheKarte .ekName{grid-column:2;grid-row:1;min-height:0}
+    .epocheKarte .ekKurz{grid-column:2;grid-row:2}
+    .epocheKarte .ekZahl{grid-column:2;grid-row:3}
+    .epocheKarte .ekText{grid-column:2;grid-row:4}
+
+    /* Meilensteine: kleinere Miniaturen */
+    .epMsBild{width:64px;height:64px}
+    .epMsText{font-size:11px}
+
+    /* Overlays als Vollbild */
+    .overlay{padding:0}
+    .detailKarte{width:100%;max-height:100vh;height:100vh;border-radius:0;border:0}
+    .msLichtKarte{max-width:100%;max-height:100vh}
+    .msLichtBild img{max-height:58vh}
+
+    /* Der Kondor bleibt am Boden */
+    .kondor{display:none}
+
+    /* Trefferliste kompakter */
+    .treffer{flex-wrap:wrap;gap:4px 10px}
+    .treffer .tEp{display:none}
+  }
+
+  /* Sehr schmal */
+  @media (max-width:440px){
+    .epocheKarte{grid-template-columns:84px 1fr}
+    .epocheKarte .ekBild{width:84px}
+    .epMsBild{width:56px;height:56px}
+  }
 </style>
 </head>
 <body>
@@ -548,6 +654,12 @@
        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/>
     <path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </svg>
+</button>
+<button class="topBtn" id="topBtn" title="Nach oben" aria-label="Nach oben">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
   </svg>
 </button>
 
@@ -576,48 +688,50 @@
 
   <!-- Erweiterte Suche -->
   <div class="erweitert hidden" id="erweitert">
-    <div class="erwZeile">
-      <span class="filterLabel">Zeitraum</span>
-      <input class="erwZahl" id="jahrVon" type="number" inputmode="numeric"
-             min="1400" max="2030" placeholder="von" aria-label="Jahr von">
-      <span class="erwStrich">–</span>
-      <input class="erwZahl" id="jahrBis" type="number" inputmode="numeric"
-             min="1400" max="2030" placeholder="bis" aria-label="Jahr bis">
-      <label class="erwKlein"><input type="checkbox" id="chkSpannen" checked>
-        Spannen mitzählen</label>
-    </div>
+    <div class="erwLinks">
+      <div class="erwZeile">
+        <span class="filterLabel">Jahr</span>
+        <input class="erwZahl" id="jahrEinzel" type="number" inputmode="numeric"
+               min="1400" max="2030" placeholder="1954" aria-label="Einzelnes Jahr">
+      </div>
 
-    <div class="erwZeile">
-      <span class="filterLabel">Entität</span>
-      <div class="combobox">
-        <div class="cbChips" id="cbChips"></div>
-        <input class="cbFeld" id="cbFeld" type="text" autocomplete="off"
-               placeholder="Name tippen …" role="combobox" aria-expanded="false"
-               aria-controls="cbListe" aria-label="Entität suchen">
-        <div class="cbListe hidden" id="cbListe" role="listbox"></div>
+      <div class="erwZeile">
+        <span class="filterLabel">Zeitraum</span>
+        <input class="erwZahl" id="jahrVon" type="number" inputmode="numeric"
+               min="1400" max="2030" placeholder="von" aria-label="Jahr von">
+        <span class="erwStrich">–</span>
+        <input class="erwZahl" id="jahrBis" type="number" inputmode="numeric"
+               min="1400" max="2030" placeholder="bis" aria-label="Jahr bis">
+      </div>
+
+      <div class="erwZeile">
+        <span class="filterLabel">Epoche</span>
+        <select class="erwWahl" id="epocheWahl" aria-label="Epoche wählen">
+          <option value="">Epoche …</option>
+        </select>
       </div>
     </div>
 
-    <div class="erwZeile">
-      <span class="filterLabel">Volltext</span>
-      <div class="seg" id="segVolltext" role="group" aria-label="Volltext-Verknüpfung">
-        <button type="button" data-modus="und" class="aktiv">alle Wörter</button>
-        <button type="button" data-modus="oder">irgendein Wort</button>
+    <div class="erwRechtsSpalte">
+      <div class="erwZeile">
+        <span class="filterLabel">Vorschläge</span>
+        <div class="erwChips" id="topEntitaeten"></div>
+        <button class="miniBtn" id="btnZufall">Zufällig</button>
       </div>
-      <input class="erwFeld" id="ohne" type="text" placeholder="ohne …"
-             aria-label="Begriffe ausschließen">
-    </div>
 
-    <div class="erwZeile">
-      <span class="filterLabel">Datierung</span>
-      <div class="erwChips" id="datChips"></div>
-    </div>
+      <div class="erwZeile">
+        <div class="combobox">
+          <div class="cbChips" id="cbChips"></div>
+          <input class="cbFeld" id="cbFeld" type="text" autocomplete="off"
+                 placeholder="Anderes Stichwort suchen …" role="combobox" aria-expanded="false"
+                 aria-controls="cbListe" aria-label="Stichwort suchen">
+          <div class="cbListe hidden" id="cbListe" role="listbox"></div>
+        </div>
+      </div>
 
-    <div class="erwZeile">
-      <span class="filterLabel">Belege</span>
-      <label class="erwKlein"><input type="checkbox" id="chkMehrfach">
-        nur mehrfach belegte</label>
-      <button class="miniBtn" id="btnTreffer">Treffer anzeigen</button>
+      <div class="erwZeile erwRechts">
+        <button class="miniBtn" id="btnTreffer">Treffer anzeigen</button>
+      </div>
     </div>
   </div>
 
@@ -643,6 +757,12 @@
       </div>
       <div class="epochenGrid" id="epochenGrid"></div>
       <p class="ohneJahr" id="ohneJahr"></p>
+
+      <div id="trefferBlock" class="hidden">
+        <h2 class="trefferTitel">Treffer</h2>
+        <p class="meta" id="sucheMeta"></p>
+        <div class="liste" id="sucheListe"></div>
+      </div>
     </section>
 
     <!-- ===================== ZEITSTRAHL ===================== -->
@@ -686,15 +806,6 @@
       <div class="liste" id="schwebendListe"></div>
     </section>
 
-    <!-- ===================== SUCHE ===================== -->
-    <section id="viewSuche" class="view hidden">
-      <div class="strahlKopf">
-        <button class="zurueck" id="btnZurueckSuche">← Alle Epochen</button>
-        <h2>Suchergebnis</h2>
-        <p class="meta" id="sucheMeta"></p>
-      </div>
-      <div class="liste" id="sucheListe"></div>
-    </section>
   </main>
 </div>
 
@@ -849,14 +960,6 @@ function piktogramm(name, farbe, groesse, titel){
   return s;
 }
 
-/* Datierungsgüte — vier Stufen, wie die Quelle datiert */
-const DATIERUNG = [
-  {id:'exakt',  name:'genaues Jahr'},
-  {id:'spanne', name:'Zeitspanne'},
-  {id:'ca',     name:'circa'},
-  {id:'ohne',   name:'ohne Jahr'}
-];
-
 /* ---------------------------------------------------------------------------
    4. GEOMETRIE DER DIAGRAMME (viewBox-Koordinaten)
    --------------------------------------------------------------------------- */
@@ -897,15 +1000,10 @@ const zustand = {
   epoche: null,
   /* --- erweiterte Suche --- */
   text: '',
-  volltext: 'und',
-  ohne: '',
   jahrVon: null,
   jahrBis: null,
-  spannen: true,
   entitaeten: new Set(),
-  typen: new Set(TYPEN.map((_, i) => i)),
-  datierung: new Set(DATIERUNG.map(d => d.id)),
-  mehrfach: false
+  typen: new Set(TYPEN.map((_, i) => i))
 };
 
 function ladeZustand(){
@@ -918,17 +1016,11 @@ function ladeZustand(){
       zustand.straenge = new Set(s.straenge.filter(i => i >= 0 && i < D.straenge.length));
     }
     if(typeof s.epoche === 'number') zustand.epoche = s.epoche;
-    if(typeof s.volltext === 'string') zustand.volltext = s.volltext;
     if(typeof s.jahrVon === 'number') zustand.jahrVon = s.jahrVon;
     if(typeof s.jahrBis === 'number') zustand.jahrBis = s.jahrBis;
-    if(typeof s.spannen === 'boolean') zustand.spannen = s.spannen;
-    if(typeof s.mehrfach === 'boolean') zustand.mehrfach = s.mehrfach;
     if(Array.isArray(s.entitaeten)) zustand.entitaeten = new Set(s.entitaeten);
     if(Array.isArray(s.typen) && s.typen.length){
       zustand.typen = new Set(s.typen.filter(i => i >= 0 && i < TYPEN.length));
-    }
-    if(Array.isArray(s.datierung) && s.datierung.length){
-      zustand.datierung = new Set(s.datierung);
     }
   }catch(err){ /* beschädigter Speicher — dann eben Standardwerte */ }
 }
@@ -938,14 +1030,10 @@ function speichereZustand(){
       rang: zustand.rang,
       straenge: [...zustand.straenge],
       epoche: zustand.epoche,
-      volltext: zustand.volltext,
       jahrVon: zustand.jahrVon,
       jahrBis: zustand.jahrBis,
-      spannen: zustand.spannen,
-      mehrfach: zustand.mehrfach,
       entitaeten: [...zustand.entitaeten],
-      typen: [...zustand.typen],
-      datierung: [...zustand.datierung]
+      typen: [...zustand.typen]
     }));
   }catch(err){ /* privater Modus o. Ä. — nicht schlimm */ }
 }
@@ -960,14 +1048,6 @@ function jahrVon(e){
   if(e.von !== null) return e.von;
   if(e.bis !== null) return e.bis;
   return null;
-}
-
-/** Datierungsgüte eines Eintrags — eine der vier Stufen aus DATIERUNG. */
-function datierungsArt(e){
-  if(e.epoche === -1) return 'ohne';
-  if(e.bis !== null) return 'spanne';
-  if(e.ca) return 'ca';
-  return 'exakt';
 }
 
 /** Gilt der Eintrag unter den aktuellen Filtern? */
@@ -994,7 +1074,6 @@ function passt(e){
     // Ohne Startjahr ist ein Eintrag nicht verortbar — „vor 1984" fällt raus,
     // statt in jedem Zeitfenster vor 1984 aufzutauchen.
     if(a === null) return false;
-    if(!zustand.spannen && e.bis !== null) return false; // nur genaue Jahre
     const von = zustand.jahrVon !== null ? zustand.jahrVon : -Infinity;
     const bis = zustand.jahrBis !== null ? zustand.jahrBis : Infinity;
     if(!(b >= von && a <= bis)) return false;
@@ -1003,24 +1082,11 @@ function passt(e){
   // Entitäten: mehrere sind ODER-verknüpft
   if(zustand.entitaeten.size && !e.quellen.some(q => zustand.entitaeten.has(q))) return false;
 
-  if(!zustand.datierung.has(datierungsArt(e))) return false;
-  if(zustand.mehrfach && e.quellen.length < 2) return false;
-
-  // Volltext: alle Wörter oder irgendein Wort
+  // Volltext: alle Wörter müssen vorkommen
   const woerter = zustand.text.toLowerCase().split(/\s+/).filter(w => w.length > 1);
   if(woerter.length){
     const t = e.text.toLowerCase();
-    const trifft = zustand.volltext === 'und'
-      ? woerter.every(w => t.includes(w))
-      : woerter.some(w => t.includes(w));
-    if(!trifft) return false;
-  }
-
-  // Ausschlusswörter
-  const ohne = zustand.ohne.toLowerCase().split(/\s+/).filter(w => w.length > 1);
-  if(ohne.length){
-    const t = e.text.toLowerCase();
-    if(ohne.some(w => t.includes(w))) return false;
+    if(!woerter.every(w => t.includes(w))) return false;
   }
 
   return true;
@@ -1149,6 +1215,8 @@ function drawTitleArcs(){
   const svgEl = $('titleArcs');
   const h1 = $('titel');
   if(!svgEl || !h1) return;
+  // Auf dem Handy stören die Bögen — dort bleibt die Überschrift schlicht
+  if(window.innerWidth < 700){ svgEl.innerHTML = ''; return; }
   const header = h1.closest('.kopf');
   if(!header) return;
   const hb = header.getBoundingClientRect();
@@ -1197,7 +1265,6 @@ function drawTitleArcs(){
 const viewEpochen   = $('viewEpochen');
 const viewStrahl    = $('viewStrahl');
 const viewSchwebend = $('viewSchwebend');
-const viewSuche     = $('viewSuche');
 
 function zoomIn(el){
   if(!el) return;
@@ -1207,7 +1274,7 @@ function zoomIn(el){
 }
 
 function zeige(view){
-  [viewEpochen, viewStrahl, viewSchwebend, viewSuche].forEach(v => v.classList.add('hidden'));
+  [viewEpochen, viewStrahl, viewSchwebend].forEach(v => v.classList.add('hidden'));
   view.classList.remove('hidden');
   zoomIn(view);
   window.scrollTo(0, 0);
@@ -1326,35 +1393,75 @@ function baueTypLeiste(){
   });
 }
 
-/** Datierungs-Chips: genaues Jahr, Zeitspanne, circa, ohne Jahr */
-function baueDatChips(){
-  const box = $('datChips');
+/** Fünf Vorschläge aus den 40 dichtesten Entitäten — nach jedem Klick andere. */
+let vorschlagSet = [];
+function neueVorschlaege(){
+  const kopie = ENTITAETEN.slice(0, 40);
+  const gewaehlt = [];
+  for(let i = 0; i < 5 && kopie.length; i++){
+    gewaehlt.push(kopie.splice(Math.floor(Math.random() * kopie.length), 1)[0]);
+  }
+  vorschlagSet = gewaehlt;
+}
+
+/** Epochen-Auswahl für den Zeitraum — jede Option in der Farbe ihrer Epoche */
+function baueEpocheWahl(){
+  const sel = $('epocheWahl');
+  sel.innerHTML = '<option value="">Epoche …</option>';
+  D.epochen.forEach((ep, i) => {
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = ep.name;
+    o.style.color = ep.farbe;
+    sel.appendChild(o);
+  });
+}
+
+function baueTopEntitaeten(){
+  if(!vorschlagSet.length) neueVorschlaege();
+  const box = $('topEntitaeten');
   box.innerHTML = '';
-  DATIERUNG.forEach(d => {
-    const n = D.eintraege.filter(e => datierungsArt(e) === d.id).length;
+  vorschlagSet.forEach(x => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'erwChip' + (zustand.datierung.has(d.id) ? '' : ' aus');
-    b.setAttribute('aria-pressed', String(zustand.datierung.has(d.id)));
-    b.textContent = `${d.name} ${n}`;
+    b.className = 'erwChip' + (zustand.entitaeten.has(x.id) ? '' : ' aus');
+    b.setAttribute('aria-pressed', String(zustand.entitaeten.has(x.id)));
+    b.textContent = x.name + ' ' + x.anzahl;
+    b.title = x.name;
     b.addEventListener('click', () => {
-      if(zustand.datierung.has(d.id)) zustand.datierung.delete(d.id);
-      else zustand.datierung.add(d.id);
+      sucheBeginnt();
+      if(zustand.entitaeten.has(x.id)) zustand.entitaeten.delete(x.id);
+      else zustand.entitaeten.add(x.id);
       speichereZustand();
-      baueDatChips();
+      neueVorschlaege();
+      baueTopEntitaeten(); zeichneCbChips();
       neuZeichnen();
     });
     box.appendChild(b);
   });
 }
 
-/** Umschalter „alle Wörter" / „irgendein Wort" */
-function baueVolltextUmschalter(){
-  [...$('segVolltext').querySelectorAll('button')].forEach(b => {
-    const an = b.dataset.modus === zustand.volltext;
-    b.classList.toggle('aktiv', an);
-    b.setAttribute('aria-pressed', String(an));
-  });
+/** Eine zufällige Entität in den Filter legen — jedes Mal eine andere,
+    und nur eine, die unter den aktuellen Filtern auch etwas zeigt. */
+let letzteZufallsEntitaet = null;
+function zufallsEntitaet(){
+  if(!ENTITAETEN.length) return;
+  sucheBeginnt();
+  let x = null;
+  for(let i = 0; i < 40; i++){
+    const k = ENTITAETEN[Math.floor(Math.random() * ENTITAETEN.length)];
+    if(k.id === letzteZufallsEntitaet) continue;
+    zustand.entitaeten = new Set([k.id]);
+    if(gefiltert().length > 0){ x = k; break; }
+  }
+  if(!x){
+    x = ENTITAETEN[Math.floor(Math.random() * ENTITAETEN.length)];
+    zustand.entitaeten = new Set([x.id]);
+  }
+  letzteZufallsEntitaet = x.id;
+  speichereZustand();
+  baueTopEntitaeten(); zeichneCbChips();
+  neuZeichnen();
 }
 
 /* --- Entitäten-Combobox ---------------------------------------------------
@@ -1408,7 +1515,7 @@ function zeichneCbListe(){
   s += '</div>';
 
   if(!cbTreffer.length){
-    s += '<div class="cbLeer">Keine Entität gefunden.</div>';
+    s += '<div class="cbLeer">Kein Stichwort gefunden.</div>';
   }else{
     let letzte = null;
     cbTreffer.forEach((x, i) => {
@@ -1433,6 +1540,7 @@ function schliesseCb(){
 }
 
 function waehleEntitaet(id){
+  sucheBeginnt();
   zustand.entitaeten.add(id);
   $('cbFeld').value = '';
   cbAktiv = -1;
@@ -1460,10 +1568,7 @@ function springeZuEntitaet(id){
 function aktualisiereErwAnzeige(){
   const aktiv = zustand.jahrVon !== null || zustand.jahrBis !== null ||
                 zustand.entitaeten.size > 0 ||
-                zustand.typen.size < TYPEN.length ||
-                zustand.datierung.size < DATIERUNG.length ||
-                zustand.mehrfach ||
-                zustand.ohne.trim().length > 0;
+                zustand.typen.size < TYPEN.length;
   $('erwTreffer').textContent = aktiv ? `${gefiltert().length} Treffer` : '';
   $('btnErweitert').classList.toggle('an', aktiv);
 }
@@ -2191,6 +2296,8 @@ function baueTreffer(e){
 
 function zeichneTreffer(){
   const alle = gefiltert();
+  const block = $('trefferBlock');
+  block.classList.remove('hidden');
   const treffer = alle.slice(0, CONFIG.sucheMax);
   $('sucheMeta').textContent = TEXTS.sucheMeta(alle.length, zustand.text.trim());
   const box = $('sucheListe');
@@ -2201,9 +2308,22 @@ function zeichneTreffer(){
   treffer.forEach(e => box.appendChild(baueTreffer(e)));
 }
 
+function versteckeTreffer(){
+  $('trefferBlock').classList.add('hidden');
+}
+
 function zeigeTreffer(){
   zeichneTreffer();
-  zeige(viewSuche);
+  zeige(viewEpochen);
+}
+
+/** Jede Suche schaltet zuerst auf Archiv — dort liegt alles. */
+function sucheBeginnt(){
+  if(zustand.rang !== 3){
+    zustand.rang = 3;
+    speichereZustand();
+    baueRangUmschalter();
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -2336,7 +2456,7 @@ function zeigeDetail(e){
     const typ = q.split('.')[0];
     b.innerHTML = `<span class="dQuelleTyp">${TYPEN[TYP_INDEX[typ]].kurz}</span>` +
                   `${D.namen[q] || quelleLesbar(q)}`;
-    b.title = 'Alle Einträge zu dieser Entität';
+    b.title = 'Alle Einträge zu diesem Stichwort';
     b.addEventListener('click', () => springeZuEntitaet(q));
     li.appendChild(b);
     ul.appendChild(li);
@@ -2408,7 +2528,7 @@ function neuZeichnen(){
     zeichneStrahl(null);
   }
   if(!viewSchwebend.classList.contains('hidden')) zeigeSchwebend();
-  if(!viewSuche.classList.contains('hidden')) zeichneTreffer();
+  if(!$('trefferBlock').classList.contains('hidden')) zeichneTreffer();
 }
 
 /* ---------------------------------------------------------------------------
@@ -2458,8 +2578,8 @@ function start(){
   baueRangUmschalter();
   baueStrangChips();
   baueTypLeiste();
-  baueDatChips();
-  baueVolltextUmschalter();
+  baueTopEntitaeten();
+  baueEpocheWahl();
   zeichneCbChips();
   zeichneGesamt();
   zeichneEpochenKarten();
@@ -2468,9 +2588,6 @@ function start(){
   // Gespeicherte Eingaben der erweiterten Suche zurückschreiben
   if(zustand.jahrVon !== null) $('jahrVon').value = zustand.jahrVon;
   if(zustand.jahrBis !== null) $('jahrBis').value = zustand.jahrBis;
-  $('chkSpannen').checked = zustand.spannen;
-  $('chkMehrfach').checked = zustand.mehrfach;
-  $('ohne').value = zustand.ohne;
 
   // Bedienung
   $('homeBtn').addEventListener('click', () => {
@@ -2485,7 +2602,6 @@ function start(){
     zeige(viewEpochen);
   });
   $('btnZurueckSchwebend').addEventListener('click', () => zeige(viewEpochen));
-  $('btnZurueckSuche').addEventListener('click', () => zeige(viewEpochen));
 
   $('btnAlleAuf').addEventListener('click', () => {
     document.querySelectorAll('#strahl details').forEach(d => d.open = true);
@@ -2497,14 +2613,29 @@ function start(){
   $('fsBtn').addEventListener('click', vollbildUmschalten);
   document.addEventListener('fullscreenchange', aktualisiereFsBtn);
 
+  // Nach-oben-Pfeil beim Scrollen
+  const topBtn = $('topBtn');
+  const beiScroll = () => {
+    const y = window.scrollY || 0;
+    topBtn.classList.toggle('sichtbar', y > 400);
+  };
+  window.addEventListener('scroll', beiScroll, {passive:true});
+  beiScroll();
+  topBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
   // Suche (kurz entprellt)
   let suchTimer = null;
   $('suche').addEventListener('input', ev => {
     zustand.text = ev.target.value;
     clearTimeout(suchTimer);
     suchTimer = setTimeout(() => {
-      if(zustand.text.trim().length >= 2) zeigeTreffer();
-      else if(!viewSuche.classList.contains('hidden')) zeige(viewEpochen);
+      if(zustand.text.trim().length >= 2){
+        sucheBeginnt();
+        zeigeTreffer();
+      }else{
+        versteckeTreffer();
+        neuZeichnen();
+      }
     }, 220);
   });
 
@@ -2535,31 +2666,41 @@ function start(){
     const b = parseInt($('jahrBis').value, 10);
     zustand.jahrVon = Number.isFinite(v) ? v : null;
     zustand.jahrBis = Number.isFinite(b) ? b : null;
+    sucheBeginnt();
     speichereZustand();
     neuZeichnen();
   };
   $('jahrVon').addEventListener('input', jahrEingabe);
   $('jahrBis').addEventListener('input', jahrEingabe);
 
-  $('chkSpannen').addEventListener('change', ev => {
-    zustand.spannen = ev.target.checked;
+  // Einzelnes Jahr: füllt den Zeitraum
+  $('jahrEinzel').addEventListener('input', ev => {
+    const j = parseInt(ev.target.value, 10);
+    if(Number.isFinite(j)){
+      zustand.jahrVon = j; zustand.jahrBis = j;
+      $('jahrVon').value = j; $('jahrBis').value = j;
+    }else{
+      zustand.jahrVon = null; zustand.jahrBis = null;
+      $('jahrVon').value = ''; $('jahrBis').value = '';
+    }
     speichereZustand(); neuZeichnen();
   });
-  $('chkMehrfach').addEventListener('change', ev => {
-    zustand.mehrfach = ev.target.checked;
+
+  $('btnZufall').addEventListener('click', zufallsEntitaet);
+
+  // Epoche aus dem Dropdown setzt den Zeitraum
+  $('epocheWahl').addEventListener('change', ev => {
+    const i = parseInt(ev.target.value, 10);
+    if(!Number.isFinite(i) || !D.epochen[i]) return;
+    const ep = D.epochen[i];
+    zustand.jahrVon = ep.von;
+    zustand.jahrBis = ep.bis;
+    $('jahrVon').value = ep.von !== null ? ep.von : '';
+    $('jahrBis').value = ep.bis !== null ? ep.bis : '';
+    $('jahrEinzel').value = '';
+    $('epocheWahl').style.color = ep.farbe;
+    sucheBeginnt();
     speichereZustand(); neuZeichnen();
-  });
-  $('ohne').addEventListener('input', ev => {
-    zustand.ohne = ev.target.value;
-    speichereZustand(); neuZeichnen();
-  });
-  $('segVolltext').addEventListener('click', ev => {
-    const b = ev.target.closest('button[data-modus]');
-    if(!b) return;
-    zustand.volltext = b.dataset.modus;
-    speichereZustand();
-    baueVolltextUmschalter();
-    neuZeichnen();
   });
 
   // Entitäten-Combobox
@@ -2611,18 +2752,12 @@ function start(){
     zustand.rang = CONFIG.standardRang;
     zustand.straenge = new Set(D.straenge.map((_, i) => i));
     zustand.typen = new Set(TYPEN.map((_, i) => i));
-    zustand.jahrVon = null; zustand.jahrBis = null; zustand.spannen = true;
+    zustand.jahrVon = null; zustand.jahrBis = null;
     zustand.entitaeten.clear();
-    zustand.datierung = new Set(DATIERUNG.map(d => d.id));
-    zustand.mehrfach = false;
-    zustand.volltext = 'und';
-    zustand.ohne = '';
-    $('jahrVon').value = ''; $('jahrBis').value = '';
-    $('chkSpannen').checked = true; $('chkMehrfach').checked = false;
-    $('ohne').value = '';
+    $('jahrVon').value = ''; $('jahrBis').value = ''; $('jahrEinzel').value = '';
     speichereZustand();
     baueRangUmschalter(); baueStrangChips(); baueTypLeiste();
-    baueDatChips(); baueVolltextUmschalter(); zeichneCbChips();
+    zeichneCbChips(); baueTopEntitaeten();
     neuZeichnen();
   });
 
