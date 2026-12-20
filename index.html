@@ -44,6 +44,7 @@
     --fs-button:clamp(11px,1.05vw,13px);
   }
   *{box-sizing:border-box}
+  .hidden{display:none}
   html,body{margin:0;min-height:100%}
   body{
     background:radial-gradient(120% 90% at 50% 0%,var(--bg-top) 0%,var(--bg-mid) 55%,var(--bg-bottom) 100%);
@@ -118,17 +119,29 @@
     background:transparent;color:var(--fg);transition:.16s}
   .schalter.an{background:var(--gold);border-color:var(--gold-dark);font-weight:700}
   .schalter:hover{background:var(--panel-tief)}
+  /* Suchen-Knopf — ein Placebo: die Suche läuft beim Tippen, der Knopf
+     führt den Blick nur zum Abschnitt „Treffer" */
+  .sucheBtn{font-family:inherit;font-size:var(--fs-button);letter-spacing:.1em;
+    text-transform:uppercase;padding:.5em 1.3em;cursor:pointer;
+    border:1px solid var(--gold-dark);border-radius:6px;
+    background:var(--gold);color:#000;font-weight:700;transition:.16s;
+    flex:0 0 auto}
+  .sucheBtn:hover{background:var(--gold-dark);color:#fff}
+  .sucheBtn:active{transform:translateY(1px)}
   .sucheFeld{flex:1 1 200px;min-width:160px;font-family:inherit;font-size:var(--fs-text);
     padding:.45em .8em;border:1px solid var(--line-soft);border-radius:6px;
     background:var(--panel-fest);color:var(--fg)}
   .sucheFeld:focus{outline:2px solid var(--gold);outline-offset:1px}
 
   /* ---------- Strang-Chips ---------- */
-  .strangLeiste{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
-    margin:0 0 6px}
+  .strangLeiste{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
   /* Typen im gleichen Stil, eigene Farben */
-  .typLeiste{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;
-    margin:0 0 8px}
+  .typLeiste{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  /* Zwei Kategorien, zwei Gruppen */
+  .chipGruppe{display:flex;flex-direction:column;align-items:center;gap:5px;
+    margin:0 0 10px}
+  .chipTitel{font-size:var(--fs-klein);letter-spacing:.2em;text-transform:uppercase;
+    color:var(--dim)}
   .chipAktionen{display:flex;gap:8px;justify-content:center;
     margin:0 0 clamp(14px,2vw,22px)}
   .chip{display:inline-flex;align-items:center;gap:7px;padding:.35em .85em;
@@ -280,13 +293,6 @@
   .epocheKarte.leer{opacity:.45;cursor:default}
   .epocheKarte.leer:hover{transform:none;box-shadow:0 2px 10px var(--schatten)}
 
-  /* Undatierte Einträge: kein eigener Kasten mehr, nur ein Link unter dem Raster */
-  .ohneJahr{text-align:center;margin:clamp(10px,1.5vw,16px) 0 0}
-  .ohneJahrBtn{font-family:inherit;font-size:var(--fs-klein);letter-spacing:.1em;
-    text-transform:uppercase;color:var(--dim);background:transparent;border:0;
-    border-bottom:1px dotted var(--line-soft);cursor:pointer;padding:.2em 0;
-    transition:.14s}
-  .ohneJahrBtn:hover{color:var(--gold-dark);border-bottom-color:var(--gold)}
   /* Trefferliste auf der Startseite */
   .trefferTitel{font-size:var(--fs-h2);font-weight:600;text-align:center;
     margin:clamp(22px,3vw,34px) 0 4px}
@@ -504,22 +510,18 @@
     text-transform:uppercase;color:var(--dim);margin:1.2em 0 .4em}
   .detailKarte ul{margin:0;padding-left:1.1em}
   .detailKarte li{font-size:var(--fs-text);line-height:1.5;color:#3a3226}
-  .detailKarte .dQuelle{font-family:ui-monospace,Menlo,Consolas,monospace;
-    font-size:var(--fs-klein);color:var(--dim)}
-  /* Belege sind Sprungmarken: ein Klick filtert die Suche auf diese Entität */
-  .detailKarte .dQuelleLink{display:block;width:100%;text-align:left;font-family:inherit;
+  /* Kurzbeschreibung — kommt aus dem Kompendium (daten.js → kurzbeschreibungen) */
+  .detailKarte .dKurz{font-size:var(--fs-text);line-height:1.5;margin:0;
+    color:var(--person-text)}
+  /* „Mehr zu" sind Sprungmarken: ein Klick setzt die laufende Suche zurück
+     und sucht nur noch diesen Begriff */
+  .detailKarte .dMehrZuLink{display:block;width:100%;text-align:left;font-family:inherit;
     font-size:var(--fs-text);background:transparent;border:0;
     border-bottom:1px dotted var(--line-soft);color:var(--fg);cursor:pointer;
     padding:.2em 0;transition:.14s}
-  .detailKarte .dQuelleLink:hover{color:var(--gold-dark);border-bottom-color:var(--gold)}
+  .detailKarte .dMehrZuLink:hover{color:var(--gold-dark);border-bottom-color:var(--gold)}
   .detailKarte .dQuelleTyp{font-size:var(--fs-klein);letter-spacing:.14em;
     text-transform:uppercase;color:var(--dim);margin-right:.5em}
-  .detailKarte .dKanon{font-weight:700}
-  .detailKarte .dFassung{display:block;margin-bottom:2px}
-  .detailKarte .dAehnlich{font-family:inherit;font-size:var(--fs-text);text-align:left;
-    background:transparent;border:0;border-bottom:1px dotted var(--line-soft);
-    color:var(--fg);cursor:pointer;padding:.2em 0;width:100%;transition:.14s}
-  .detailKarte .dAehnlich:hover{color:var(--gold-dark);border-bottom-color:var(--gold)}
   .schliessen{position:absolute;top:10px;right:10px;width:36px;height:36px;
     border-radius:50%;border:1px solid var(--line-soft);background:var(--panel-fest);
     color:var(--fg);cursor:pointer;font-size:18px;line-height:1;transition:.16s}
@@ -680,6 +682,7 @@
     </div>
     <input class="sucheFeld" id="suche" type="search" placeholder="Eintrag suchen …"
            aria-label="Eintrag suchen">
+    <button class="sucheBtn" id="btnSuche" title="Zu den Treffern springen">Suchen</button>
     <button class="schalter" id="btnErweitert" aria-expanded="false"
             aria-controls="erweitert">Erweitert</button>
     <button class="schalter" id="btnReset">Zurücksetzen</button>
@@ -735,9 +738,18 @@
     </div>
   </div>
 
-  <!-- Strang-Filter -->
-  <div class="strangLeiste" id="strangLeiste" role="group" aria-label="Themenstränge"></div>
-  <div class="typLeiste" id="typLeiste" role="group" aria-label="Quellentypen"></div>
+  <!-- Themenstränge -->
+  <div class="chipGruppe">
+    <span class="chipTitel">Themen</span>
+    <div class="strangLeiste" id="strangLeiste" role="group" aria-label="Themenstränge"></div>
+  </div>
+
+  <!-- Quellentypen -->
+  <div class="chipGruppe">
+    <span class="chipTitel">Quellen</span>
+    <div class="typLeiste" id="typLeiste" role="group" aria-label="Quellentypen"></div>
+  </div>
+
   <div class="chipAktionen">
     <button class="miniBtn" id="btnAlleAn">Alle anwählen</button>
     <button class="miniBtn" id="btnAlleAb">Auswahl aufheben</button>
@@ -756,7 +768,6 @@
         </svg>
       </div>
       <div class="epochenGrid" id="epochenGrid"></div>
-      <p class="ohneJahr" id="ohneJahr"></p>
 
       <div id="trefferBlock" class="hidden">
         <h2 class="trefferTitel">Treffer</h2>
@@ -793,19 +804,6 @@
       <div id="strahl"></div>
     </section>
 
-    <!-- ===================== SCHWEBEND ===================== -->
-    <section id="viewSchwebend" class="view hidden">
-      <div class="strahlKopf">
-        <button class="zurueck" id="btnZurueckSchwebend">← Alle Epochen</button>
-        <h2>Ohne Jahr</h2>
-        <p class="meta" id="schwebendMeta"></p>
-      </div>
-      <p class="hinweis">Diese Einträge nennen kein Jahr, sondern einen Zustand
-        („Heute", „täglich", „Ursprünglich") oder nur einen Tag im Jahr. Sie lassen sich
-        nicht auf dem Strahl verorten und stehen deshalb hier.</p>
-      <div class="liste" id="schwebendListe"></div>
-    </section>
-
   </main>
 </div>
 
@@ -816,16 +814,12 @@
     <div class="dJahr" id="detailJahr"></div>
     <p class="dText" id="detailText"></p>
     <div class="dChips" id="detailChips"></div>
-    <div class="dAbschnitt">Belege</div>
-    <ul id="detailQuellen"></ul>
-    <div id="detailFassungenBlock" class="hidden">
-      <div class="dAbschnitt">Fassungen</div>
-      <ul id="detailFassungen"></ul>
+    <div id="detailKurzBlock" class="hidden">
+      <div class="dAbschnitt">Kurzbeschreibung</div>
+      <p class="dKurz" id="detailKurzText"></p>
     </div>
-    <div id="detailAehnlichBlock" class="hidden">
-      <div class="dAbschnitt">Ähnliche Einträge</div>
-      <ul id="detailAehnlich"></ul>
-    </div>
+    <div class="dAbschnitt">Mehr zu</div>
+    <ul id="detailMehrZu"></ul>
   </div>
 </div>
 
@@ -973,8 +967,7 @@ const GEO = {
    --------------------------------------------------------------------------- */
 const TEXTS = {
   epocheMeta:(n, jz)=>`${n} Einträge · ${jz} Jahrzehnte`,
-  schwebendMeta:(n)=>`${n} Einträge ohne Jahresangabe`,
-  sucheMeta:(n, q)=> q ? `${n} Treffer für „${q}"` : `${n} Treffer`,
+  sucheMeta:(n, q)=> q ? `${n} Treffer für ${q}` : `${n} Treffer`,
   keineTreffer:'Kein Eintrag gefunden.',
   quellen:(n)=>n===1?'1 Beleg':`${n} Belege`
 };
@@ -1264,7 +1257,6 @@ function drawTitleArcs(){
    --------------------------------------------------------------------------- */
 const viewEpochen   = $('viewEpochen');
 const viewStrahl    = $('viewStrahl');
-const viewSchwebend = $('viewSchwebend');
 
 function zoomIn(el){
   if(!el) return;
@@ -1274,7 +1266,7 @@ function zoomIn(el){
 }
 
 function zeige(view){
-  [viewEpochen, viewStrahl, viewSchwebend].forEach(v => v.classList.add('hidden'));
+  [viewEpochen, viewStrahl].forEach(v => v.classList.add('hidden'));
   view.classList.remove('hidden');
   zoomIn(view);
   window.scrollTo(0, 0);
@@ -1564,6 +1556,37 @@ function springeZuEntitaet(id){
   zeigeTreffer();
 }
 
+/**
+ * „Mehr zu"-Sprung: Die laufende Suche wird zurückgesetzt und nur die
+ * gewählte Entität neu eingesetzt — wie ein frischer Hyperlink-Klick.
+ */
+function springeZuEntitaetFrisch(id){
+  zustand.text = '';
+  $('suche').value = '';
+  zustand.jahrVon = null;
+  zustand.jahrBis = null;
+  $('jahrVon').value = '';
+  $('jahrBis').value = '';
+  $('jahrEinzel').value = '';
+  zustand.entitaeten = new Set([id]);
+  sucheBeginnt();               // Rang auf Archiv, Chips auf „alle"
+  speichereZustand();
+  zeichneCbChips();
+  baueTopEntitaeten();
+  $('erweitert').classList.remove('hidden');
+  $('btnErweitert').setAttribute('aria-expanded', 'true');
+  aktualisiereErwAnzeige();
+  schliesseDetail();
+  zeigeTreffer();
+  // Der Blick soll bei den Treffern landen, nicht oben auf der Seite
+  requestAnimationFrame(() => {
+    const block = $('trefferBlock');
+    if(!block.classList.contains('hidden')){
+      block.scrollIntoView({block:'start', behavior:'smooth'});
+    }
+  });
+}
+
 /** Zeigt an, ob überhaupt eine erweiterte Facette greift — und wie viele Treffer. */
 function aktualisiereErwAnzeige(){
   const aktiv = zustand.jahrVon !== null || zustand.jahrBis !== null ||
@@ -1718,20 +1741,6 @@ function zeichneEpochenKarten(){
     if(n) karte.addEventListener('click', () => oeffneEpoche(i, null));
     grid.appendChild(karte);
   });
-
-  // Die undatierten Einträge bekommen keinen eigenen Kasten mehr,
-  // sondern einen Link unter dem Raster.
-  const ohne = liste.filter(e => e.epoche === -1).length;
-  const link = $('ohneJahr');
-  link.innerHTML = '';
-  if(ohne){
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'ohneJahrBtn';
-    b.textContent = `${ohne} Einträge ohne Jahr`;
-    b.addEventListener('click', () => zeigeSchwebend());
-    link.appendChild(b);
-  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -2266,19 +2275,6 @@ function fuegeEintragEin(liste, e){
 /* ---------------------------------------------------------------------------
    16. SCHWEBENDE EINTRÄGE
    --------------------------------------------------------------------------- */
-function zeigeSchwebend(){
-  const liste = gefiltert().filter(e => e.epoche === -1);
-  $('schwebendMeta').textContent = TEXTS.schwebendMeta(liste.length);
-  const box = $('schwebendListe');
-  box.innerHTML = '';
-  if(!liste.length){
-    box.innerHTML = '<p class="hinweis">Unter den aktuellen Filtern bleibt kein ' +
-                    'Eintrag ohne Jahr übrig.</p>';
-  }
-  liste.forEach(e => box.appendChild(baueTreffer(e)));
-  zeige(viewSchwebend);
-}
-
 /* ---------------------------------------------------------------------------
    17. SUCHE
    --------------------------------------------------------------------------- */
@@ -2299,7 +2295,7 @@ function zeichneTreffer(){
   const block = $('trefferBlock');
   block.classList.remove('hidden');
   const treffer = alle.slice(0, CONFIG.sucheMax);
-  $('sucheMeta').textContent = TEXTS.sucheMeta(alle.length, zustand.text.trim());
+  $('sucheMeta').textContent = TEXTS.sucheMeta(alle.length, suchBeschreibung());
   const box = $('sucheListe');
   box.innerHTML = '';
   if(!treffer.length){
@@ -2317,13 +2313,41 @@ function zeigeTreffer(){
   zeige(viewEpochen);
 }
 
-/** Jede Suche schaltet zuerst auf Archiv — dort liegt alles. */
+/** Was gerade in der Suche steckt — Suchtext, Entitäten, Zeitraum. */
+function suchBeschreibung(){
+  const teile = [];
+  if(zustand.text.trim()) teile.push('„' + zustand.text.trim() + '"');
+  zustand.entitaeten.forEach(id => {
+    const x = ENTITAETEN.find(t => t.id === id);
+    if(x) teile.push(x.name);
+  });
+  if(zustand.jahrVon !== null || zustand.jahrBis !== null){
+    const v = zustand.jahrVon !== null ? String(zustand.jahrVon) : '…';
+    const b = zustand.jahrBis !== null ? String(zustand.jahrBis) : '…';
+    teile.push(v === b ? v : v + '–' + b);
+  }
+  return teile.join(' · ');
+}
+
+/** Ist irgendeine Einschränkung gesetzt? Dann gehört die Trefferliste dazu. */
+function sucheAktiv(){
+  return zustand.text.trim().length >= 2 ||
+         zustand.entitaeten.size > 0 ||
+         zustand.jahrVon !== null || zustand.jahrBis !== null ||
+         zustand.straenge.size < D.straenge.length ||
+         zustand.typen.size < TYPEN.length;
+}
+
+/** Jede Suche schaltet auf Archiv und setzt die Chips zurück auf „alle". */
 function sucheBeginnt(){
   if(zustand.rang !== 3){
     zustand.rang = 3;
-    speichereZustand();
     baueRangUmschalter();
   }
+  zustand.straenge = new Set(D.straenge.map((_, i) => i));
+  zustand.typen = new Set(TYPEN.map((_, i) => i));
+  baueStrangChips(); baueTypLeiste();
+  speichereZustand();
 }
 
 /* ---------------------------------------------------------------------------
@@ -2331,42 +2355,40 @@ function sucheBeginnt(){
    --------------------------------------------------------------------------- */
 let letzterFokus = null;
 
-/* --- Ähnlichkeit ---------------------------------------------------------
-   Für alles, was die Anker-Regel nicht zu einer Fassungsgruppe bündelt:
-   gleiches Jahr und verwandter Kern. Nur ein Hinweis, kein Zusammenführen.
+/* --- Kurzbeschreibung und „Mehr zu" --------------------------------------
+   Die Kurzbeschreibung kommt aus dem Kompendium (daten.js →
+   kurzbeschreibungen). Gewählt wird die Quelle mit der aussagekräftigsten
+   Beschreibung: sachliche Typen (Ereignis, Person, Ort …) vor Dokumenten
+   und Stories, bei Gleichstand der häufiger genannte Begriff.
    ------------------------------------------------------------------------- */
-const STOPPWOERTER = new Set(['der','die','das','von','des','dem','den','und','in','im',
-  'am','an','zu','zur','zum','auf','mit','für','bei','aus','als','ein','eine','einer',
-  'eines','la','el','los','las','de','del','y','en','seit','nach','vor','über']);
-
-/** Inhaltswörter des Kerns — Klammern, Zusatz und Füllwörter fallen weg. */
-function kernWoerter(text){
-  const kern = text.toLowerCase()
-    .replace(/\([^)]*\)/g, '')
-    .split(/;|\s–\s/)[0]
-    .replace(/[.,:!?"„“'’]/g, '');
-  return new Set(kern.split(/\s+/).filter(w => w.length > 2 && !STOPPWOERTER.has(w)));
+function kurzBeschreibungVon(e){
+  if(!D.kurzbeschreibungen) return null;
+  const sachlich = typ => (typ === 'dokument' || typ === 'story') ? 0 : 2;
+  const kandidaten = (e.quellen || []).filter(q => D.kurzbeschreibungen[q]);
+  if(!kandidaten.length) return null;
+  const gewicht = q => sachlich(q.split('.')[0]) +
+                      (q.split('.')[0] === e.typ ? 1 : 0);
+  const anzahl = q => {
+    const x = ENTITAETEN.find(t => t.id === q);
+    return x ? x.anzahl : 0;
+  };
+  const id = kandidaten.slice().sort((a, b) =>
+    gewicht(b) - gewicht(a) || anzahl(b) - anzahl(a))[0];
+  return {id: id, text: D.kurzbeschreibungen[id]};
 }
 
-/** Jaccard-Anteil gemeinsamer Inhaltswörter. */
-function aehnlichkeit(a, b){
-  if(!a.size || !b.size) return 0;
-  let gemeinsam = 0;
-  a.forEach(w => { if(b.has(w)) gemeinsam++; });
-  return gemeinsam / (a.size + b.size - gemeinsam);
-}
-
-/** Einträge aus demselben Jahr mit verwandtem Kern (höchstens fünf). */
-function aehnlicheEintraege(e){
-  const meine = kernWoerter(e.text);
-  if(!meine.size) return [];
-  return D.eintraege
-    .filter(x => x !== e && x.jahr === e.jahr && (!e.gruppe || x.gruppe !== e.gruppe))
-    .map(x => ({x, wert: aehnlichkeit(meine, kernWoerter(x.text))}))
-    .filter(o => o.wert >= 0.5)
-    .sort((a, b) => b.wert - a.wert)
-    .slice(0, 5)
-    .map(o => o.x);
+/** Die wichtigsten genannten Konzepte — echte Begriffe vor Belegdokumenten. */
+function mehrZuVon(e){
+  const sachlich = (e.quellen || []).filter(q => {
+    const t = q.split('.')[0];
+    return t !== 'dokument' && t !== 'story';
+  });
+  const liste = sachlich.length ? sachlich : (e.quellen || []);
+  const anzahl = q => {
+    const x = ENTITAETEN.find(t => t.id === q);
+    return x ? x.anzahl : 0;
+  };
+  return liste.slice().sort((a, b) => anzahl(b) - anzahl(a)).slice(0, 6);
 }
 
 /* --- Lightbox für Meilenstein-Bilder ------------------------------------- */
@@ -2446,65 +2468,36 @@ function zeigeDetail(e){
     chips.appendChild(c4);
   }
 
-  const ul = $('detailQuellen');
-  ul.innerHTML = '';
-  e.quellen.forEach(q => {
+  // Kurzbeschreibung — aus dem Kompendium; gewählt wird die sachlichste
+  // Hauptquelle (siehe kurzBeschreibungVon). Fehlt sie, bleibt der Abschnitt zu.
+  const kurzBlock = $('detailKurzBlock');
+  const kurzText = $('detailKurzText');
+  const kurz = kurzBeschreibungVon(e);
+  if(kurz){
+    kurzBlock.classList.remove('hidden');
+    kurzText.textContent = kurz.text;
+    kurzText.title = D.namen[kurz.id] || kurz.id;
+  }else{
+    kurzBlock.classList.add('hidden');
+  }
+
+  // „Mehr zu" — die wichtigsten genannten Konzepte als Sprungmarken.
+  // Ein Klick setzt die laufende Suche zurück und sucht nur noch dies.
+  const mz = $('detailMehrZu');
+  mz.innerHTML = '';
+  mehrZuVon(e).forEach(q => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'dQuelleLink';
+    b.className = 'dMehrZuLink';
     const typ = q.split('.')[0];
     b.innerHTML = `<span class="dQuelleTyp">${TYPEN[TYP_INDEX[typ]].kurz}</span>` +
                   `${D.namen[q] || quelleLesbar(q)}`;
-    b.title = 'Alle Einträge zu diesem Stichwort';
-    b.addEventListener('click', () => springeZuEntitaet(q));
+    b.title = 'Nur noch Einträge zu „' + (D.namen[q] || q) + '" anzeigen';
+    b.addEventListener('click', () => springeZuEntitaetFrisch(q));
     li.appendChild(b);
-    ul.appendChild(li);
+    mz.appendChild(li);
   });
-
-  // Fassungen derselben Gruppe — die kanonische zuerst, fett
-  const fBlock = $('detailFassungenBlock');
-  const fListe = $('detailFassungen');
-  fListe.innerHTML = '';
-  const fassungen = e.gruppe ? D.eintraege.filter(x => x.gruppe === e.gruppe) : [];
-  if(fassungen.length > 1){
-    fBlock.classList.remove('hidden');
-    fassungen.forEach(f => {
-      const li = document.createElement('li');
-      const text = document.createElement('span');
-      text.className = f.kanon ? 'dKanon' : '';
-      text.textContent = f.text;
-      const quelle = document.createElement('span');
-      quelle.className = 'dQuelle';
-      quelle.textContent = ' — ' + f.quellen.map(quelleLesbar).join(' · ');
-      li.appendChild(text);
-      li.appendChild(quelle);
-      fListe.appendChild(li);
-    });
-  }else{
-    fBlock.classList.add('hidden');
-  }
-
-  // Ähnliche Einträge — nur ein Hinweis, kein Zusammenführen
-  const aBlock = $('detailAehnlichBlock');
-  const aListe = $('detailAehnlich');
-  aListe.innerHTML = '';
-  const aehnlich = aehnlicheEintraege(e);
-  if(aehnlich.length){
-    aBlock.classList.remove('hidden');
-    aehnlich.forEach(x => {
-      const li = document.createElement('li');
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'dAehnlich';
-      b.textContent = x.text;
-      b.addEventListener('click', () => zeigeDetail(x));
-      li.appendChild(b);
-      aListe.appendChild(li);
-    });
-  }else{
-    aBlock.classList.add('hidden');
-  }
 
   $('detail').classList.remove('hidden');
   $('btnSchliessen').focus();
@@ -2527,8 +2520,9 @@ function neuZeichnen(){
   if(!viewStrahl.classList.contains('hidden') && zustand.epoche !== null){
     zeichneStrahl(null);
   }
-  if(!viewSchwebend.classList.contains('hidden')) zeigeSchwebend();
-  if(!$('trefferBlock').classList.contains('hidden')) zeichneTreffer();
+  // Sobald irgendetwas eingeschränkt ist, gehören die Treffer dazu
+  if(sucheAktiv()) zeichneTreffer();
+  else versteckeTreffer();
 }
 
 /* ---------------------------------------------------------------------------
@@ -2601,7 +2595,6 @@ function start(){
     speichereZustand();
     zeige(viewEpochen);
   });
-  $('btnZurueckSchwebend').addEventListener('click', () => zeige(viewEpochen));
 
   $('btnAlleAuf').addEventListener('click', () => {
     document.querySelectorAll('#strahl details').forEach(d => d.open = true);
@@ -2637,6 +2630,16 @@ function start(){
         neuZeichnen();
       }
     }, 220);
+  });
+
+  // „Suchen"-Knopf — ein Placebo: die Suche läuft beim Tippen, der Knopf
+  // führt den Blick nur zu den Treffern.
+  $('btnSuche').addEventListener('click', () => {
+    if(sucheAktiv()) zeigeTreffer();
+    const block = $('trefferBlock');
+    if(block.classList.contains('hidden')) return;
+    requestAnimationFrame(() =>
+      block.scrollIntoView({block:'start', behavior:'smooth'}));
   });
 
   /* --- Erweiterte Suche ------------------------------------------------ */
